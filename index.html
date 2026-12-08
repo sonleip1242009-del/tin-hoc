@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Trường THCS & THPT Cô Tô - Cổng thông tin</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+body{background:linear-gradient(135deg,#eef2ff,#f5f3ff,#fdf2f8);color:#1e293b;min-height:100vh;overflow-x:hidden;position:relative}
+.bg-scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(55px);opacity:.65;animation:floatOrb 14s ease-in-out infinite alternate}
+.orb-1{width:380px;height:380px;background:radial-gradient(circle,#93c5fd,#c4b5fd);top:-60px;left:-80px}
+.orb-2{width:420px;height:420px;background:radial-gradient(circle,#f9a8d4,#fde68a);bottom:-80px;right:-60px;animation-delay:-4s}
+.orb-3{width:300px;height:300px;background:radial-gradient(circle,#6ee7b7,#93c5fd);bottom:15%;left:8%;animation-delay:-8s}
+.wave-svg{position:absolute;bottom:0;left:0;width:200%;height:220px;opacity:.55;animation:driftWave 22s linear infinite}
+.sparkle{position:absolute;width:12px;height:12px;background:linear-gradient(45deg,#f472b6,#60a5fa);clip-path:polygon(50% 0%,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0% 50%,37% 37%);animation:twinkle 4s ease-in-out infinite}
+.sp-1{top:22%;left:6%}.sp-2{top:68%;left:14%;animation-delay:1.2s}.sp-3{top:82%;left:26%;animation-delay:2.1s}
+.sp-4{top:30%;right:7%;animation-delay:.8s}.sp-5{top:74%;right:10%;animation-delay:1.9s}.sp-6{top:86%;right:24%;animation-delay:3s}
+@keyframes floatOrb{0%{transform:translate(0,0) scale(1)}100%{transform:translate(45px,35px) scale(1.12)}}
+@keyframes driftWave{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes twinkle{0%,100%{transform:scale(.6) rotate(0deg);opacity:.35}50%{transform:scale(1.35) rotate(45deg);opacity:1}}
+header{position:relative;z-index:2;background:linear-gradient(90deg,#1e3a8a,#2563eb,#3b82f6);color:#fff;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #f59e0b;box-shadow:0 6px 20px rgba(37,99,235,.25)}
+.header-left{display:flex;align-items:center;gap:16px}
+.logo-box{width:54px;height:54px;background:rgba(255,255,255,.15);border:2px solid #fbbf24;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.header-text h1{font-size:21px;font-weight:800}
+.header-sub{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:12.5px;color:#dbeafe}
+.badge-official{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#451a03;font-size:10.5px;font-weight:800;padding:2px 10px;border-radius:999px}
+.container{position:relative;z-index:2;max-width:1180px;margin:30px auto;padding:0 22px;display:grid;grid-template-columns:310px 1fr;gap:26px;align-items:start}
+.card{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-radius:18px;padding:24px;border:1px solid #fff;box-shadow:0 12px 32px rgba(30,41,59,.08)}
+.sidebar h2{font-size:17px;font-weight:800;margin-bottom:8px}.badge-clb{display:inline-block;background:linear-gradient(90deg,#3b82f6,#06b6d4);color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:18px}
+.menu-item{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;margin-bottom:14px;border-radius:14px;border:1.5px solid #e2e8f0;cursor:pointer;transition:.25s;background:#fff}
+.menu-item:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.06)}
+.menu-left{display:flex;align-items:center;gap:12px}
+.menu-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.menu-sport{background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border-color:#bae6fd}.menu-sport .menu-icon{background:#dbeafe}
+.menu-art{background:linear-gradient(135deg,#fdf2f8,#f3e8ff);border-color:#f5d0fe}.menu-art .menu-icon{background:#fce7f3}
+.menu-exam{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#86efac}.menu-exam .menu-icon{background:#bbf7d0}
+.menu-item.active{border-width:2px;border-color:#22c55e;box-shadow:0 6px 18px rgba(34,197,94,.2)}
+.menu-title{font-size:14px;font-weight:700;display:block}
+.tag-mini{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:3px;color:#fff}
+.tag-blue{background:#0284c7}.tag-hot{background:linear-gradient(90deg,#f97316,#ef4444)}
+.check-circle{width:22px;height:22px;border-radius:50%;background:#22c55e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.main-content h2{font-size:18px;font-weight:800;margin-bottom:16px}
+.banner-2026{background:linear-gradient(90deg,#e0f2fe,#f3e8ff,#ffedd5);border-left:5px solid #2563eb;border-radius:12px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.banner-left{display:flex;align-items:center;gap:14px}.banner-left span{font-size:30px}.banner-left h3{font-size:16.5px;font-weight:800}.banner-left p{font-size:12.5px;color:#475569;margin-top:2px}
+.banner-icons{display:flex;gap:8px;font-size:20px}.banner-icons span{background:rgba(255,255,255,.8);padding:6px 9px;border-radius:10px}
+.form-box{border:1px solid #e2e8f0;border-radius:14px;padding:22px;background:#fff}.form-box h4{font-size:15.5px;font-weight:700;margin-bottom:16px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.field label.lbl{display:block;font-size:13px;font-weight:700;color:#334155;margin-bottom:6px}
+.input-wrap{display:flex;align-items:center;gap:8px;border:1.5px solid #cbd5e1;border-radius:10px;padding:9px 12px;background:#f8fafc}
+.input-wrap input{border:none;background:transparent;width:100%;font-size:13.5px;outline:none}.gender-row{display:flex;gap:12px}.pill-radio{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:13.5px;font-weight:600;cursor:pointer}
+.pill-radio.male{border-color:#3b82f6;background:#eff6ff;color:#1d4ed8}.pill-radio.female{border-color:#f472b6;background:#fdf2f8;color:#be185d}
+.subject-card{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:10px;border:1.5px solid #93c5fd;background:#eff6ff;font-size:13.5px;font-weight:700;color:#1e3a8a;cursor:pointer}
+select.combo-select{width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid #cbd5e1;background:#f8fafc;font-size:13.5px;font-weight:600}
+.note-box{background:linear-gradient(90deg,#fef3c7,#f3e8ff);border:1px solid #fcd34d;border-radius:10px;padding:10px 12px;font-size:12px;color:#78350f;display:flex;align-items:center;gap:8px}
+.action-row{display:flex;justify-content:center;gap:14px;margin-top:22px}
+.btn-gradient{background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;border:none;padding:12px 28px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(124,58,237,.3)}
+.btn-reset{background:#f1f5f9;color:#475569;border:1.5px solid #cbd5e1;padding:12px 22px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer}
+.tab-panel{display:none}.tab-panel.active{display:block}
+</style>
+</head>
+<body>
+<div class="bg-scene">
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+    <div class="sparkle sp-1"></div><div class="sparkle sp-2"></div><div class="sparkle sp-3"></div>
+    <div class="sparkle sp-4"></div><div class="sparkle sp-5"></div><div class="sparkle sp-6"></div>
+    <svg class="wave-svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path fill="rgba(167,139,250,.28)" d="M0,192L80,186.7C160,181,320,171,480,181.3C640,192,800,224,960,218.7C1120,213,1280,171,1360,149.3L1440,128L1440,320L0,320Z"></path>
+        <path fill="rgba(244,114,182,.22)" d="M0,224L80,213.3C160,203,320,181,480,192C640,203,800,245,960,250.7C1120,256,1280,224,1360,208L1440,192L1440,320L0,320Z"></path>
+    </svg>
+</div>
+
+<header>
+    <div class="header-left">
+        <div class="logo-box">📖</div>
+        <div class="header-text">
+            <h1>TRƯỜNG THCS &amp; THPT CÔ TÔ 🏅</h1>
+            <div class="header-sub">
+                <span>CỔNG THÔNG TIN HỌC SINH - ĐĂNG KÝ THI TỐT NGHIỆP TRỰC TUYẾN</span>
+                <span class="badge-official">HỆ THỐNG CHÍNH THỨC</span>
+            </div>
+        </div>
+    </div>
+    <div style="text-align:right;font-size:12.5px"><strong>👨‍🎓 Cổng trực tuyến 24/7</strong><br>Năm học 2026 - 2027</div>
+</header>
+
+<div class="container">
+    <aside class="card sidebar">
+        <h2>Câu lạc bộ Ngoại khóa</h2>
+        <span class="badge-clb">Hoạt động sôi nổi</span>
+        <div class="menu-item menu-sport" onclick="switchTab('sport',this)">
+            <div class="menu-left"><div class="menu-icon">⚽</div><div><span class="menu-title">Câu lạc bộ Thể thao</span><span class="tag-mini tag-blue">Đang mở đơn</span></div></div><span>›</span>
+        </div>
+        <div class="menu-item menu-art" onclick="switchTab('art',this)">
+            <div class="menu-left"><div class="menu-icon">🎨</div><div><span class="menu-title">Câu lạc bộ Nghệ thuật &amp; Âm nhạc</span></div></div><span>›</span>
+        </div>
+        <div class="menu-item menu-exam active" onclick="switchTab('exam',this)">
+            <div class="menu-left"><div class="menu-icon">📋</div><div><span class="menu-title">Đăng ký môn thi Tốt nghiệp</span><span class="tag-mini tag-hot">HOT</span></div></div><div class="check-circle">✓</div>
+        </div>
+    </aside>
+
+    <main class="card main-content">
+        <div id="tab-exam" class="tab-panel active">
+            <h2>ĐĂNG KÝ MÔN THI TỐT NGHIỆP THPT</h2>
+            <div class="banner-2026">
+                <div class="banner-left"><span>🎉</span><div><h3>Đăng ký Môn thi Tốt nghiệp THPT 2026</h3><p>Nhanh chóng • Chính xác • Tiện lợi</p></div></div>
+                <div class="banner-icons"><span>🎵</span><span>📖</span><span>🎓</span></div>
+            </div>
+            <div class="form-box"><h4>Thông tin học sinh đăng ký</h4>
+                <form onsubmit="event.preventDefault();alert('🎉 Chúc mừng '+document.getElementById('hoten').value+'! Đã gửi thông tin đăng ký thi tốt nghiệp thành công.')">
+                    <div class="grid-2">
+                        <div class="field"><label class="lbl">Họ và tên</label><div class="input-wrap"><span>👤</span><input type="text" id="hoten" placeholder="Nguyễn Văn A" required></div></div>
+                        <div class="field"><label class="lbl">Số CCCD / Mã học sinh</label><div class="input-wrap"><span>🪪</span><input type="text" placeholder="0320xxxxxxxx" required></div></div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field"><label class="lbl">Ngày sinh</label><div class="input-wrap"><span>📅</span><input type="date" required></div></div>
+                        <div class="field"><label class="lbl">Giới tính</label><div class="gender-row"><label class="pill-radio male"><input type="radio" name="gt" checked> Nam ♂</label><label class="pill-radio female"><input type="radio" name="gt"> Nữ ♀</label></div></div>
+                    </div>
+                    <div class="field" style="margin-bottom:16px">
+                        <label class="lbl">Môn thi bắt buộc &amp; tự chọn</label>
+                        <div class="grid-3" style="margin-bottom:0">
+                            <label class="subject-card"><span>Toán 📐</span><input type="checkbox" checked></label>
+                            <label class="subject-card"><span>Ngữ văn ✍️</span><input type="checkbox" checked></label>
+                            <label class="subject-card"><span>Ngoại ngữ 🇬🇧</span><input type="checkbox" checked></label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="lbl">Tổ hợp tự chọn</label>
+                        <div class="grid-3" style="margin-bottom:0">
+                            <select class="combo-select"><option>🧪 Khoa học tự nhiên (Lý, Hóa, Sinh)</option><option>🌍 Khoa học xã hội (Sử, Địa, GDKT&PL)</option></select>
+                            <select class="combo-select"><option>💻 Tin học - Công nghệ</option><option>📚 Tự chọn nâng cao</option></select>
+                            <div class="note-box"><span>⚠️</span><div><strong>Lưu ý:</strong> Kiểm tra kỹ thông tin trước khi nhấn Gửi!</div></div>
+                        </div>
+                    </div>
+                    <div class="action-row"><button type="submit" class="btn-gradient">🚀 GỬI THÔNG TIN ĐĂNG KÝ</button><button type="reset" class="btn-reset">Làm lại</button></div>
+                </form>
+            </div>
+        </div>
+
+        <div id="tab-sport" class="tab-panel"><h2>CÂU LẠC BỘ THỂ THAO TRƯỜNG CÔ TÔ</h2>
+            <div class="banner-2026"><div class="banner-left"><span>🏆</span><div><h3>Rèn luyện sức khỏe - Bùng cháy đam mê</h3><p>Bóng đá • Bóng chuyền • Cầu lông • Điền kinh</p></div></div></div>
+            <div class="form-box"><h4>Đăng ký tham gia Câu lạc bộ Thể thao</h4><p style="font-size:14px;color:#475569;margin-bottom:16px">Thời gian sinh hoạt: Thứ 5 và Thứ 7 hàng tuần tại sân vận động trường.</p><button class="btn-gradient" onclick="alert('⚽ Đã ghi nhận đăng ký CLB Thể thao!')">⚽ Đăng ký tham gia ngay</button></div>
+        </div>
+
+        <div id="tab-art" class="tab-panel">
+            <h2>CÂU LẠC BỘ NGHỆ THUẬT &amp; ÂM NHẠC</h2>
+            <div class="banner-2026"><div class="banner-left"><span>🎭</span><div><h3>Sáng tạo nghệ thuật - Tỏa sáng tài năng</h3><p>Thanh nhạc • Nhảy hiện đại • Hội họa • Nhiếp ảnh</p></div></div></div>
+            <div class="form-box"><h4>Đăng ký tham gia Câu lạc bộ Nghệ thuật</h4><p style="font-size:14px;color:#475569;margin-bottom:16px">Nơi giao lưu của các bạn học sinh yêu thích ca hát, vẽ tranh và tổ chức sự kiện văn nghệ.</p><button class="btn-gradient" onclick="alert('🎨 Đã ghi nhận đăng ký CLB Nghệ thuật!')">🎨 Đăng ký tham gia ngay</button></div>
+        </div>
+    </main>
+</div>
+
+<script>
+function switchTab(id,el){
+    document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('tab-'+id).classList.add('active');
+}
+</script>
+</body>
+</html>
